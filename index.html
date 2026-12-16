@@ -232,7 +232,7 @@
     }
 
     .card-img-wrap {
-      height: 190px;
+      height: 210px;
       background: var(--surface-soft);
       display: flex;
       align-items: center;
@@ -450,7 +450,7 @@
 
     <div id="catalogSection" class="section-title">
       <h2>الباقات والبوكسات المتاحة</h2>
-      <span>10 تنسيقات مختارة</span>
+      <span>11 تنسيقاً مختاراً</span>
     </div>
     <div id="productsGrid" class="grid"></div>
 
@@ -545,20 +545,21 @@
 
   <script>
     const ADMIN_CODE = "1234";
-    const WHATSAPP_NUMBER = "201000000000"; // استبدله برقم واتساب المتجر الدولي بدون +
-    const STORAGE_KEY = "omnia_flowers_products_v3";
+    const WHATSAPP_NUMBER = "201000000000";
+    const STORAGE_KEY = "omnia_flowers_products_v5";
 
     const DEFAULT_PRODUCTS = [
-      { id: 1, name: "باقة همسة جوري", desc: "ورد جوري طبيعي بتنسيق ناعم مناسب للهدايا اليومية.", price: 540, image: "", emoji: "🌹" },
-      { id: 2, name: "بوكس لؤلؤة أمنية", desc: "تشكيلة ورد طبيعي داخل بوكس أنيق بلمسة مخملية.", price: 680, image: "", emoji: "💐" },
-      { id: 3, name: "باقة نسيم التوليب", desc: "زهور توليب طبيعية بألوان هادئة وتغليف راقٍ.", price: 750, image: "", emoji: "🌷" },
-      { id: 4, name: "بوكس شغف الأحمر", desc: "ورد أحمر مختار بعناية مع لمسات خضراء طبيعية.", price: 820, image: "", emoji: "❤️" },
-      { id: 5, name: "باقة صباح الياسمين", desc: "تنسيق مشرق يجمع بين النعومة والرائحة الطبيعية.", price: 620, image: "", emoji: "🌸" },
-      { id: 6, name: "بوكس ملكي فاخر", desc: "تنسيق غني من الورود الطبيعية للمناسبات الخاصة.", price: 1100, image: "", emoji: "👑" },
-      { id: 7, name: "باقة غروب الورد", desc: "تدرجات دافئة من الورود الطبيعية مع شريط ساتان.", price: 790, image: "", emoji: "🌺" },
-      { id: 8, name: "بوكس سحاب أبيض", desc: "ورود بيضاء نقية بتنسيق عصري هادئ.", price: 890, image: "", emoji: "🤍" },
-      { id: 9, name: "باقة فخامة أمنية", desc: "باقة كبيرة متكاملة بتنسيق احترافي مميز.", price: 1250, image: "", emoji: "✨" },
-      { id: 10, name: "بوكس الذكرى الكبرى", desc: "أفخم تنسيق ورد طبيعي للتهاني واللحظات المميزة.", price: 1450, image: "", emoji: "🎁" }
+      { id: 1, name: "باقة همسة جوري", desc: "ورد جوري طبيعي بتنسيق ناعم مناسب للهدايا اليومية.", price: 540, image: "./flower-1.jpg", emoji: "🌹" },
+      { id: 2, name: "تنسيق فازة الجوري", desc: "ورد أحمر طبيعي منسق في فازة زجاجية أنيقة.", price: 680, image: "./flower-2.jpg", emoji: "🌹" },
+      { id: 3, name: "باقة شغف الأحلام", desc: "ورود حمراء مع لمسات ناعمة وتغليف أنيق.", price: 750, image: "./flower-3.jpg", emoji: "💐" },
+      { id: 4, name: "باقة سحاب أبيض", desc: "ورود بيضاء وكريمية نقية بإطلالة هادئة.", price: 820, image: "./flower-4.jpg", emoji: "🤍" },
+      { id: 5, name: "باقة وهج الأحمر", desc: "تشكيلة ورد أحمر غنية بتغليف لافت.", price: 620, image: "./flower-5.jpg", emoji: "🌹" },
+      { id: 6, name: "باقة بنفسج أمنية", desc: "ورود بنفسجية ووردية ناعمة بلمسة أنثوية.", price: 1100, image: "./flower-6.jpg", emoji: "🌸" },
+      { id: 7, name: "بوكس لؤلؤة أمنية", desc: "بوكس فاخر بتنسيق ورود وردية وبنفسجية.", price: 1250, image: "./flower-7.jpg", emoji: "🎁" },
+      { id: 8, name: "باقة نسيم الورود", desc: "تنسيق ورد أحمر طبيعي غني بالأوراق الخضراء.", price: 790, image: "./flower-8.jpg", emoji: "🌺" },
+      { id: 9, name: "باقة ورد الكرافت", desc: "ورود وردية ناعمة بتغليف كرافت وشريط أنيق.", price: 890, image: "./flower-9.jpg", emoji: "🌷" },
+      { id: 10, name: "باقة إشراقة أمنية", desc: "تنسيق مميز من الورود الطازجة للمناسبات.", price: 950, image: "./flower-10.jpg", emoji: "✨" },
+      { id: 11, name: "بوكس لمسة فخامة", desc: "تشكيلة مختارة بعناية لإهداء راقٍ.", price: 1350, image: "./flower-11.jpg", emoji: "💐" }
     ];
 
     let products = loadProducts();
@@ -594,7 +595,7 @@
         card.className = "card";
 
         const imgHtml = product.image
-          ? `<img src="${product.image}" alt="${escapeHtml(product.name)}" />`
+          ? `<img src="${product.image}" alt="${escapeHtml(product.name)}" onerror="this.outerHTML='<span>${product.emoji || "🌹"}</span>'" />`
           : `<span>${product.emoji || "🌹"}</span>`;
 
         card.innerHTML = `
